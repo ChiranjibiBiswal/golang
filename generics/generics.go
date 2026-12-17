@@ -13,10 +13,18 @@ func printDetails[T comparable](data T) {
 	fmt.Println("Printing data:", data)
 }
 
+func printSlice[T string | int](data []T) {
+
+	for _, v := range data {
+		fmt.Println("Printing slice data:", v)
+	}
+}
+
 func main() {
 	printData("Rakesh")
 	printData(24)
 
-	printDetails("Rajesh")
-	printDetails(25)
+	printSlice([]string{"apple", "banana", "cherry"})
+	printSlice([]int{1, 2, 3})
+	// printSlice([]bool{true, false, true}) // This will cause a compile-time error because bool is not allowed in printSlice.
 }
