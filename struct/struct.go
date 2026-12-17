@@ -19,7 +19,7 @@ type order struct {
 	status          string
 	quantity        int
 	createdAt       time.Time
-	customerDetails customer
+	customerDetails customer // struct imbedded within another struct
 }
 
 // newOrder creates a new order with a few required fields.
@@ -35,12 +35,12 @@ func newOrder(id string, amount float32, status string) *order {
 
 // changeStatus updates the status using a pointer receiver.
 func (o *order) changeStatus(status string) {
-	o.status = status
+	o.status = status // no need to write *o.status because Go automatically dereferences the pointer.
 }
 
 // getAmount returns the total amount for the order.
 func (o order) getAmount() float32 {
-	return o.amount
+	return o.amount // while getting a value, no need to write o *order because Go automatically dereferences the pointer.
 }
 
 func main() {
