@@ -21,8 +21,8 @@ type PaymentStatus string
 
 const (
 	Processed PaymentStatus = "processed"
-	Paid                    = "paid"
-	Failed                  = "failed"
+	Paid      PaymentStatus = "paid"
+	Failed    PaymentStatus = "failed"
 )
 
 func checkPaymentStatus(status PaymentStatus) {
