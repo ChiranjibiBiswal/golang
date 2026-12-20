@@ -17,6 +17,7 @@ func main() {
 		go task(i, &wg)
 	}
 
+	// inline anonymous function
 	for i := 1; i <= 5; i++ {
 		wg.Add(1)
 		go func(i int) {
